@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Localhost",
+    "host": "127.0.0.1",
+    "ports": []
+  },
+  {
+    "name": "Google DNS",
+    "host": "8.8.8.8",
+    "ports": [53],
+    "http": "https://dns.google"
+  },
+  {
+    "name": "Example",
+    "host": "example.com",
+    "ports": [80],
+    "http": "http://example.com"
+  }
+]
+

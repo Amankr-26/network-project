@@ -1,0 +1,220 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Network Status Dashboard</title>
+
+  <!-- Basic styling -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+  body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: aliceblue;
+  color: #1e293b; /* dark slate text */
+}
+
+
+    .wrapper {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 16px 40px;
+    }
+    .card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 24px 28px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  border: 1px solid #e2e8f0;
+}
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.8rem;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+    .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e0f2fe;               /* light blue background */
+  border: 1px solid #38bdf8;         /* sky blue border */
+  color: #0369a1;                    /* dark blue text */
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+
+    table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background:  #f1f5f9;
+      border-bottom:1px solid #d1d5db;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    tr:nth-child(odd) {
+      background: #ffffff;
+    }
+    tbody tr {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      animation: fadeInUp 0.4s ease;
+    }
+    tbody tr:hover {
+     transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  background: #e0f2fe; /* light sky hover */
+    }
+
+    .small {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+
+    .badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* UP badge (green) */
+.badge-up {
+  background: #d1fae5;          /* light green */
+  color: #065f46;               /* dark green text */
+  border: 1px solid #10b981;    /* green border */
+}
+
+/* DOWN badge (red) */
+.badge-down {
+  background: #fee2e2;
+  color: #7f1d1d;
+  border: 1px solid #ef4444;
+}
+
+/* UNKNOWN (grey) */
+.badge-unknown {
+  background: #e2e8f0;
+  color: #475569;
+  border: 1px solid #94a3b8;
+}
+
+
+    /* Latency section */
+    h3 {
+      margin-top: 28px;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+    #charts > canvas {
+      margin-bottom: 26px;
+    }
+
+    /* Simple fade animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .card {
+        padding: 16px 14px 22px;
+      }
+      th, td {
+        padding: 8px 9px;
+        font-size: 0.8rem;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+
+  <!-- Chart.js for latency graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <h1>Network Status Dashboard</h1>
+      <div class="subtitle">Monitor host availability and latency in near real-time.</div>
+
+      <div class="meta">
+        <span id="last-update">Last update: --</span>
+        <span class="pill">Auto-refresh every 8 seconds</span>
+      </div>
+
+      <table id="hosts-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Host</th>
+            <th>Status</th>
+            <th>Latency (ms)</th>
+            <th>Ports</th>
+            <th>HTTP</th>
+            <th>Last Seen</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="small">
+        Tip: mark important servers in <code>hosts.json</code> and watch their status live.
+      </div>
+
+      <h3>Latency charts (last 10 samples)</h3>
+      <div id="charts"></div>
+    </div>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
